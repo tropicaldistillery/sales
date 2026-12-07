@@ -134,7 +134,7 @@ $('cards').innerHTML=[
  card('Total depletions, YTD',P('Depletions').ytd,P('Depletions').ly,f0,'all brands'),
  card("J.F. Haden's shipments",sum(jf,'ship_ytd'),sum(jf,'ship_ly'),f0),
  card("J.F. Haden's depletions",sum(jf,'depl_ytd'),sum(jf,'depl_ly'),f0),
- card('Nov depletions to date',sum(jf,'depl_mtd'),sum(jf,'depl_mtd_ly'),f0,"J.F. Haden's"),
+ card(String(D.updated||'').split(' ')[0]+' depletions to date',sum(jf,'depl_mtd'),sum(jf,'depl_mtd_ly'),f0,"J.F. Haden's"),
  card('Accounts buying, YTD',sum(D.states,'accts_ytd'),sum(D.states,'accts_ly'),f0),
  card('Samples pulled (TD Retail)',P('TD Retail samples').ytd,P('TD Retail samples').ly,f0,'not in shipments')].join('');
 $('risklist').innerHTML=D.risks.map(r=>`<li>${r}</li>`).join('');
