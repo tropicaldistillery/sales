@@ -91,6 +91,9 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
   <div class="bar"><label for="natlch">Account</label><select id="natlch"></select></div>
   <p class="lede" id="natllede"></p>
   <div class="tw"><table id="natlst" class="r12"></table></div>
+  <div id="natlmw"><h3 id="natlmh" style="font-size:14px;margin:18px 0 2px"></h3>
+  <p class="sub" id="natlms"></p>
+  <div class="tw" id="natlmb"><table id="natlmo" class="r12"></table></div></div>
   <div class="tw scroll" style="margin-top:14px"><table id="natlt" class="r12"></table></div>
 </section>
 <section id="inventory">
@@ -173,7 +176,23 @@ if(NA.length){
  $('natlsub').textContent='Depletions in physical cases by location, YTD vs same dates last year, from distributor account-level data (VIP). Locations come from the chain lists; chains without a list are matched by name. Control states (PA, VA, IA, MS) do not report store-level sales.';
  $('natlch').innerHTML='<option value="">All accounts (summary)</option>'+chains.map(c=>`<option>${esc(c)}</option>`).join('');
  const f1=v=>N(v)?(Math.round(N(v)*10)/10).toLocaleString('en-US'):'·';
- function natl(){const ch=$('natlch').value;
+ // cases by month: accounts in the summary, locations once an account is picked
+ const NM=D.national_monthly||[],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],nm=MN.indexOf(String(D.updated||'').slice(0,3))+1||12;
+ const MK=MN.slice(0,nm).map((_,i)=>'m'+String(i+1).padStart(2,'0'));
+ function natlm(ch){if(!NM.length){$('natlmw').style.display='none';return;}
+  const add=(g,r)=>{MK.forEach(m=>g[m]=(g[m]||0)+N(r[m]));return g};
+  const src=NM.filter(r=>!ch||r.chain===ch),s=ch&&S.find(x=>x.ch===ch);
+  const rows=ch?s.L.filter(l=>l.ytd>0).map(l=>src.filter(r=>locKey(r)===locKey(l)).reduce(add,{lab:esc(l.location)+`<div class="s">${esc(l.city)}, ${esc(l.state)}</div>`,ytd:l.ytd}))
+   :S.filter(x=>x.ytd>0).map(x=>src.filter(r=>r.chain===x.ch).reduce(add,{lab:`<a href="#natl" data-c="${esc(x.ch)}">${esc(x.ch)}</a>`,ytd:x.ytd}));
+  rows.sort((a,b)=>b.ytd-a.ytd);
+  $('natlmb').className=ch?'tw scroll':'tw';
+  const tr=(r,c)=>`<tr${c?' class="tot"':''}><td class="l">${r.lab}</td>${MK.map(m=>`<td>${N(r[m])?f0(r[m]):'·'}</td>`).join('')}<td><b>${f0(r.ytd)}</b></td></tr>`;
+  const T=src.reduce(add,{lab:'Total'+(ch?', '+esc(ch):''),ytd:sum(rows,'ytd')});
+  $('natlmh').textContent=`Cases by month, ${String(D.updated||'').slice(-4)}${ch?': '+ch:''}`;
+  $('natlms').textContent=`Depletions in physical cases, all brands; ${MN[nm-1]} is month to date. Months can differ from YTD by a few cases because VIP rounds split cases.${!ch||ch==='Primanti Bros'?' Pennsylvania special orders count in YTD but have no monthly detail.':''}`;
+  $('natlmo').innerHTML=`<tr><th class="l">${ch?'Location':'Account'}</th>${MN.slice(0,nm).map(m=>`<th>${m}</th>`).join('')}<th>YTD</th></tr>`+rows.map(r=>tr(r)).join('')+tr(T,1);
+  $('natlmo').querySelectorAll('a[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();$('natlch').value=a.dataset.c;natl();});}
+ function natl(){const ch=$('natlch').value;natlm(ch);
   if(!ch){const T={ytd:sum(S,'ytd'),ly:sum(S,'ly')};
    $('natllede').innerHTML=`<b>${f0(T.ytd)}</b> cases YTD across ${chains.length} national accounts, <span class="${cls(T.ytd,T.ly)}">${pct(T.ytd,T.ly)}</span> vs last year. <b>${sum(S,'buy')}</b> locations buying.`;
    $('natlst').innerHTML='<tr><th class="l">Account</th><th>Locations on list</th><th>Buying YTD</th><th>Buying LY</th><th>Cases YTD</th><th>Cases LY</th><th>Change</th></tr>'+S.slice().sort((a,b)=>b.ytd-a.ytd).map(s=>`<tr><td class="l"><a href="#natl" data-c="${esc(s.ch)}">${esc(s.ch)}</a></td><td>${s.listed||'name match'}</td><td>${s.buy}</td><td>${s.buyly}</td><td>${f0(s.ytd)}</td><td>${f0(s.ly)}</td><td class="${cls(s.ytd,s.ly)}">${pct(s.ytd,s.ly)}</td></tr>`).join('')+`<tr class="tot"><td class="l">Total</td><td>${sum(S,'listed')}</td><td>${sum(S,'buy')}</td><td>${sum(S,'buyly')}</td><td>${f0(T.ytd)}</td><td>${f0(T.ly)}</td><td class="${cls(T.ytd,T.ly)}">${pct(T.ytd,T.ly)}</td></tr>`;
