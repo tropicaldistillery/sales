@@ -93,7 +93,7 @@ footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);paddin
   <div class="tw"><table id="natlst" class="r12"></table></div>
   <div id="natlmw"><h3 id="natlmh" style="font-size:14px;margin:18px 0 2px"></h3>
   <p class="sub" id="natlms"></p>
-  <div class="tw" id="natlmb"><table id="natlmo" class="r12"></table></div></div>
+  <div class="tw scroll"><table id="natlmo" class="r12"></table></div></div>
   <div class="tw scroll" style="margin-top:14px"><table id="natlt" class="r12"></table></div>
 </section>
 <section id="inventory">
@@ -182,15 +182,16 @@ if(NA.length){
  function natlm(ch){if(!NM.length){$('natlmw').style.display='none';return;}
   const add=(g,r)=>{MK.forEach(m=>g[m]=(g[m]||0)+N(r[m]));return g};
   const src=NM.filter(r=>!ch||r.chain===ch),s=ch&&S.find(x=>x.ch===ch);
-  const rows=ch?s.L.filter(l=>l.ytd>0).map(l=>src.filter(r=>locKey(r)===locKey(l)).reduce(add,{lab:esc(l.location)+`<div class="s">${esc(l.city)}, ${esc(l.state)}</div>`,ytd:l.ytd}))
-   :S.filter(x=>x.ytd>0).map(x=>src.filter(r=>r.chain===x.ch).reduce(add,{lab:`<a href="#natl" data-c="${esc(x.ch)}">${esc(x.ch)}</a>`,ytd:x.ytd}));
+  const locs=x=>x.L.filter(l=>l.ytd>0).sort((a,b)=>b.ytd-a.ytd).map(l=>src.filter(r=>r.chain===x.ch&&locKey(r)===locKey(l)).reduce(add,{lab:(ch?'':'<span style="padding-left:16px"></span>')+esc(l.location)+` <span style="color:var(--muted);font-size:11.5px">${esc(l.city)}, ${esc(l.state)}</span>`,ytd:l.ytd}));
+  const rows=ch?locs(s)
+   :S.filter(x=>x.ytd>0).map(x=>src.filter(r=>r.chain===x.ch).reduce(add,{lab:`<a href="#natl" data-c="${esc(x.ch)}">${esc(x.ch)}</a>`,ytd:x.ytd,x}));
   rows.sort((a,b)=>b.ytd-a.ytd);
-  $('natlmb').className=ch?'tw scroll':'tw';
+  
   const tr=(r,c)=>`<tr${c?' class="tot"':''}><td class="l">${r.lab}</td>${MK.map(m=>`<td>${N(r[m])?f0(r[m]):'·'}</td>`).join('')}<td><b>${f0(r.ytd)}</b></td></tr>`;
   const T=src.reduce(add,{lab:'Total'+(ch?', '+esc(ch):''),ytd:sum(rows,'ytd')});
   $('natlmh').textContent=`Cases by month, ${String(D.updated||'').slice(-4)}${ch?': '+ch:''}`;
   $('natlms').textContent=`Depletions in physical cases, all brands; ${MN[nm-1]} is month to date. Months can differ from YTD by a few cases because VIP rounds split cases.${!ch||ch==='Primanti Bros'?' Pennsylvania special orders count in YTD but have no monthly detail.':''}`;
-  $('natlmo').innerHTML=`<tr><th class="l">${ch?'Location':'Account'}</th>${MN.slice(0,nm).map(m=>`<th>${m}</th>`).join('')}<th>YTD</th></tr>`+rows.map(r=>tr(r)).join('')+tr(T,1);
+  $('natlmo').innerHTML=`<tr><th class="l">${ch?'Location':'Account / location'}</th>${MN.slice(0,nm).map(m=>`<th>${m}</th>`).join('')}<th>YTD</th></tr>`+rows.map(r=>r.x?tr(r,1)+locs(r.x).map(l=>tr(l)).join(''):tr(r)).join('')+tr(T,1);
   $('natlmo').querySelectorAll('a[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();$('natlch').value=a.dataset.c;natl();});}
  function natl(){const ch=$('natlch').value;natlm(ch);
   if(!ch){const T={ytd:sum(S,'ytd'),ly:sum(S,'ly')};
