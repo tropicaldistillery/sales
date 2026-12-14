@@ -127,7 +127,7 @@ const pct=(a,b)=>!N(b)?'new':((a-b)/b*100>=0?'+':'')+Math.round((a-b)/b*100)+'%'
 const cls=(a,b)=>!N(b)?'':(a>=b?'good':'bad');
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-$('upd').textContent=D.updated;$('ttl').textContent=D.day+' – Daily Sales Snapshot';document.title=D.day+' – Daily Sales Snapshot';
+$('upd').textContent=D.updated;$('ttl').textContent=D.day+' – Daily Sales Snapshot';document.title=D.day+' – Daily Sales Snapshot';$('srcline').textContent=D.asof||'';Object.entries(D.section_notes||{}).forEach(([id,t])=>{const h=document.querySelector('#'+id+' h2');if(h)h.insertAdjacentHTML('afterend','<p class="note">'+esc(t)+'</p>')});
 const P=m=>D.portfolio.find(r=>r.measure===m)||{};
 const jf=D.brands.filter(r=>r.line==="J.F. Haden's"),sum=(a,k)=>a.reduce((t,r)=>t+N(r[k]),0);
 const card=(k,v,ly,fmt,c)=>`<div class="card"><div class="k">${k}</div><div class="v">${fmt(v)}</div><div class="c"><span class="${cls(v,ly)}">${pct(v,ly)}</span> vs last year${c?' · '+c:''}</div></div>`;
@@ -135,8 +135,8 @@ $('cards').innerHTML=[
  card('Total shipments, YTD',P('Shipments').ytd,P('Shipments').ly,f0,'all products incl. RTDs'),
  card('Shipment revenue, YTD',P('Shipment revenue').ytd,P('Shipment revenue').ly,fd,'QuickBooks, gross'),
  card('Total depletions, YTD',P('Depletions').ytd,P('Depletions').ly,f0,'all brands'),
- card("J.F. Haden's shipments",sum(jf,'ship_ytd'),sum(jf,'ship_ly'),f0),
- card("J.F. Haden's depletions",sum(jf,'depl_ytd'),sum(jf,'depl_ly'),f0),
+ card("J.F. Haden's shipments",sum(jf,'ship_ytd'),sum(jf,'ship_ly'),f0,D.jf_ship_note),
+ card("J.F. Haden's depletions",sum(jf,'depl_ytd'),sum(jf,'depl_ly'),f0,D.jf_depl_note),
  card(String(D.updated||'').split(' ')[0]+' depletions to date',P('Depletions').mtd,P('Depletions').mtd_ly,f0,'all brands'),
  card('Accounts buying, YTD',sum(D.states,'accts_ytd'),sum(D.states,'accts_ly'),f0),
  card('Samples pulled (TD Retail)',P('TD Retail samples').ytd,P('TD Retail samples').ly,f0,'not in shipments')].join('');
