@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Daily Sales Snapshot – Tropical Distillery</title>
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--ink:#16232b;--muted:#5d6b73;--line:#e3e8ea;--panel:#f6f8f8;--brand:#0f6e66;--good:#1b7f3b;--bad:#b3261e;--warn:#9a6700}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#fff}
+header{display:flex;align-items:center;gap:14px;padding:18px 24px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:5}
+header img{height:40px}
+header h1{font-size:20px;margin:0;font-weight:650}
+header .upd{margin-left:auto;color:var(--muted);font-size:12px;text-align:right}
+nav{display:flex;gap:6px;flex-wrap:wrap;padding:10px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
+nav a{color:var(--ink);text-decoration:none;font-size:13px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{border-color:var(--brand);color:var(--brand)}
+main{max-width:1180px;margin:0 auto;padding:20px 24px 60px}
+section{margin:28px 0}
+table.r12 th,table.r12 td{padding:5px 6px;font-size:12px}table.r12 tr.tot td{font-weight:700;border-top:2px solid #999}
+h2{font-size:17px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:12.5px;margin:2px 0 10px;max-width:80em}
+.lede{margin:6px 0 10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:10px;padding:14px;background:#fff}
+.card .k{font-size:12px;color:var(--muted)}
+.card .v{font-size:26px;font-weight:650;margin:4px 0;font-variant-numeric:tabular-nums}
+.card .c{font-size:12px;color:var(--muted)}
+.card .fc{font-size:12px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line)}
+.card .fc b{font-variant-numeric:tabular-nums}
+.good{color:var(--good)}.bad{color:var(--bad)}
+ul.risks{padding-left:18px;margin:6px 0}ul.risks li{margin:6px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;vertical-align:top}
+th:first-child,td:first-child,th.l{text-align:left}
+th{background:var(--panel);color:var(--muted);font-weight:600;position:sticky;top:0}
+td.l{text-align:left;white-space:normal}
+td .s{color:var(--muted);font-size:11.5px}
+.ctl{color:var(--muted);font-style:italic}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.p-now{background:#fde7e5;color:var(--bad)}.p-watch{background:#fff3d6;color:var(--warn)}.p-ok{background:#e4f4e8;color:var(--good)}.p-heavy{background:#eef1f3;color:var(--muted)}
+.bar{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+.scroll{max-height:520px;overflow:auto}
+.note{font-size:12px;color:var(--muted);margin-top:8px;padding:8px 10px;border-left:3px solid var(--warn);background:#fffaf0}
+footer{color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding:16px 24px;text-align:center}
+@media(max-width:640px){header{position:static;padding:12px 14px}header h1{font-size:16px}header .upd{font-size:11px}main{padding:14px}.scroll{max-height:75vh}}
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Tropical Distillery" onerror="this.style.display='none'">
+  <h1 id="ttl">Daily Sales Snapshot</h1>
+  <div class="upd">Updated <b id="upd"></b><br><span id="srcline"></span></div>
+</header>
+<nav>
+  <a href="#summary">Summary</a><a href="#risks">Call-outs</a><a href="#states">By state</a><a href="#cities">By city</a><a href="#acctmo">Accounts by month</a><a href="#brands">By brand</a><a href="#r12">Rolling 12</a><a href="#natl">National accounts</a><a href="#inventory">Inventory &amp; POs</a><a href="#pending">Pending shipments</a><a href="#newaccts">New accounts</a><a href="#lost">Lost accounts</a>
+</nav>
+<main>
+<section id="summary">
+  <div class="cards" id="cards"></div>
+</section>
+<section id="risks"><h2>Call-outs and risks</h2><ul class="risks" id="risklist"></ul></section>
+<section id="states">
+  <h2>By state</h2>
+  <p class="sub">Sorted by shipments. Depletions: Reyes states, including Texas, from Reyes Power BI; Monarq and control states (Pennsylvania, Virginia, Iowa, Mississippi) count shipments as depletions, as do LibDib and Jensen's; all others (incl. CA/NV) from VIP. MTD is month to date.</p>
+  <div class="tw"><table id="stt"></table></div>
+  <p class="note">California last year includes a one-time 1,600-case Cursed Cranberry order.</p>
+</section>
+<section id="cities">
+  <h2>Accounts by city</h2>
+  <p class="sub">Accounts buying and cases by city, YTD vs same dates last year, from distributor account-level data (VIP). New and lost counts come from the account lists below.</p>
+  <p class="lede" id="citylede"></p>
+  <div class="bar"><label for="cityst">State</label><select id="cityst"></select><span class="sub" id="cityshown"></span></div>
+  <div class="tw scroll"><table id="cityt"></table></div>
+  <div id="cityacc" style="display:none;margin-top:18px"><h3 id="cityacch" style="margin:0 0 4px"></h3><p class="sub">Cases YTD by SKU, with address and last purchase date (VIP). Click another city above to switch.</p><div class="tw scroll"><table id="cityacct"></table></div></div>
+</section>
+<section id="acctmo">
+  <h2>Accounts by month</h2>
+  <p class="sub">Cases each account bought each month in 2026, from VIP (all products, physical cases). Samples and breakage are left out. Stores that moved between distributor houses are combined into one row. Last year is shown as a total only.</p>
+  <p class="lede" id="amlede"></p>
+  <div class="tw"><table id="amsum" class="r12"></table></div>
+  <div class="bar" style="margin-top:12px"><label for="amst">State</label><select id="amst"></select><label for="amq">Find</label><input id="amq" type="search" placeholder="Account or city" style="padding:4px 8px;border:1px solid var(--line);border-radius:6px"><span class="sub" id="amshown"></span></div>
+  <div class="tw scroll"><table id="amt" class="r12"></table></div>
+</section>
+<section id="brands"><h2>By brand</h2><p class="sub">Casa Loco is a commission brand and isn't counted in totals.</p><div class="tw"><table id="brt"></table></div></section>
+<section id="r12">
+  <h2>Rolling 12 months: shipments by state and SKU</h2>
+  <p class="sub" id="r12sub"></p>
+  <p class="lede" id="r12lede"></p>
+  <div class="bar"><label for="r12st">Show</label><select id="r12st"></select></div>
+  <div class="tw"><table id="r12t" class="r12"></table></div>
+</section>
+<section id="natl">
+  <h2>National account tracker</h2>
+  <p class="sub" id="natlsub"></p>
+  <div class="bar"><label for="natlch">Account</label><select id="natlch"></select></div>
+  <p class="lede" id="natllede"></p>
+  <div class="tw"><table id="natlst" class="r12"></table></div>
+  <div id="natlmw"><h3 id="natlmh" style="font-size:14px;margin:18px 0 2px"></h3>
+  <p class="sub" id="natlms"></p>
+  <div class="tw scroll"><table id="natlmo" class="r12"></table></div></div>
+  <div class="tw scroll" style="margin-top:14px"><table id="natlt" class="r12"></table></div>
+</section>
+<section id="inventory">
+  <h2>Inventory and PO flags</h2>
+  <p class="sub">On hand at the distributor. On order = Reyes POs + pending DISTILL x 5 orders. Weekly pace = last 90 days of sales, +14% for the holidays. <b>Order now</b>: stock won't cover a 3-week lead time + 4 weeks. <b>Watch</b>: won't cover lead time + 8 weeks. Suggested PO gets back to 8 weeks of cover. Heavy = over 120 days on hand.</p>
+  <p class="lede" id="invlede"></p>
+  <div class="bar"><label for="invst">State</label><select id="invst"></select><span class="sub" id="invsrc"></span></div>
+  <div class="tw"><table id="invt"></table></div>
+</section>
+<section id="pending"><h2>Pending shipments (DISTILL x 5)</h2><p class="sub">Entered in DISTILL x 5 as of Dec 13 and not yet shipped or invoiced, plus two POs from email since then (marked “PO from email”). Over 3 weeks waiting is flagged.</p><p class="lede" id="pendlede"></p><div class="tw"><table id="pendt"></table></div></section>
+<section id="newaccts">
+  <h2>New accounts (last 45 days)</h2>
+  <p class="sub">First purchase of the year came in the last 45 days (VIP). Florida is split into Miami, South (rest of the Deerfield house) and North (Tampa, Jacksonville, Pensacola).</p>
+  <p class="lede" id="newlede"></p>
+  <div class="bar"><label for="newst">State</label><select id="newst"></select><span class="sub" id="newshown"></span></div>
+  <div class="tw scroll"><table id="newt"></table></div>
+</section>
+<section id="lost">
+  <h2>Lost Accounts (45+ no buy)</h2>
+  <p class="sub">Bought this year, nothing in the last 45+ days (VIP). "Concern?" compares their last order to their own buying pace: if it should have lasted until now they likely stocked up; if not, they're running late or overdue.</p>
+  <p class="lede" id="lostlede"></p>
+  <div class="bar"><label for="lostst">State</label><select id="lostst"></select><label for="lostv">Show</label><select id="lostv"><option value="">All</option><option value="Concern">Overdue</option><option value="Watch">Running late</option><option value="Likely">Likely stocked up</option><option value="One-time">One-time buys</option></select><span class="sub" id="lostshown"></span></div>
+  <div class="tw scroll"><table id="lostt"></table></div>
+</section>
+</main>
+<footer><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="3 1 42 43" width="16" height="16" role="img" aria-label="SipScale bottle mark" style="vertical-align:-3px;margin-right:5px"><rect x="4.5" y="28" width="11" height="14" rx="4.5" fill="#D9962B"/><rect x="7.5" y="23.5" width="5" height="5.5" rx="1.6" fill="#D9962B"/><rect x="6.6" y="21" width="6.8" height="3.2" rx="1.4" fill="#17232B"/><rect x="19" y="21" width="9.5" height="21" rx="2" fill="#0F7F73"/><rect x="21.7" y="13" width="4" height="9" rx="1.3" fill="#0F7F73"/><rect x="20.9" y="10" width="5.6" height="3.4" rx="1.4" fill="#17232B"/><path d="M32 42V25l3.2-5.5V6h4.6v13.5L43 25v17Z" fill="#1F9568"/><rect x="34.4" y="2.6" width="6.2" height="3.6" rx="1.5" fill="#17232B"/></svg>Powered by SipScale</div></footer>
+<script src="upload-8adebcb37070ce81.js"></script>
+<script>
+const D=window.D,N=v=>+v||0,f0=v=>Math.round(N(v)).toLocaleString('en-US'),fd=v=>'$'+Math.round(N(v)).toLocaleString('en-US');
+const pct=(a,b)=>!N(b)?'new':((a-b)/b*100>=0?'+':'')+Math.round((a-b)/b*100)+'%';
+const cls=(a,b)=>!N(b)?'':(a>=b?'good':'bad');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+$('upd').textContent=D.updated;$('ttl').textContent=D.day+' – Daily Sales Snapshot';document.title=D.day+' – Daily Sales Snapshot';$('srcline').textContent=D.asof||'';Object.entries(D.section_notes||{}).forEach(([id,t])=>{const h=document.querySelector('#'+id+' h2');if(h)h.insertAdjacentHTML('afterend','<p class="note">'+esc(t)+'</p>')});
+const P=m=>D.portfolio.find(r=>r.measure===m)||{};
+const jf=D.brands.filter(r=>r.line==="J.F. Haden's"),sum=(a,k)=>a.reduce((t,r)=>t+N(r[k]),0);
+// Selling days: Mon-Fri, less New Year's Day, Memorial Day, July 4, Labor Day, Thanksgiving and Christmas (observed dates).
+const hol=y=>{const d=(m,n)=>new Date(y,m,n),obs=x=>{const w=x.getDay();return w===6?d(x.getMonth(),x.getDate()-1):w===0?d(x.getMonth(),x.getDate()+1):x},nth=(m,wd,n)=>{const f=d(m,1);return d(m,1+((wd-f.getDay()+7)%7)+7*(n-1))},last=(m,wd)=>{const l=d(m+1,0);return d(m,l.getDate()-((l.getDay()-wd+7)%7))};
+ return [obs(d(0,1)),last(4,1),obs(d(6,4)),nth(8,1,1),nth(10,4,4),obs(d(11,25))].map(x=>x.toDateString())};
+const sdays=(a,b)=>{let n=0,H={};for(let x=new Date(a);x<=b;x.setDate(x.getDate()+1)){const y=x.getFullYear();H[y]=H[y]||hol(y);const w=x.getDay();if(w&&w<6&&!H[y].includes(x.toDateString()))n++}return n};
+const ymd=t=>{const m=String(t||'').match(/^(\d{4})-(\d\d)-(\d\d)$/);return m?new Date(+m[1],m[2]-1,+m[3]):null};
+const TH=D.thru||{};
+// fcst(actual, through-date key, 'y' for year or 'm' for month): actual + actual per selling day so far x selling days left
+const fcst=(v,key,per,fmt,lbl)=>{const t=ymd(TH[key]);if(!t||!N(v))return '';const y=t.getFullYear(),start=per==='m'?new Date(y,t.getMonth(),1):new Date(y,0,1),end=per==='m'?new Date(y,t.getMonth()+1,0):new Date(y,11,31);
+ const done=sdays(start,t),nx=new Date(t);nx.setDate(nx.getDate()+1);const left=sdays(nx,end);if(!done)return '';const f=N(v)+N(v)/done*left;
+ return `<div class="fc">${lbl||'Forecast close'}: <b>${fmt(f)}</b> · ${left} selling day${left===1?'':'s'} left</div>`};
+const card=(k,v,ly,fmt,c,fc)=>`<div class="card"><div class="k">${k}</div><div class="v">${fmt(v)}</div><div class="c"><span class="${cls(v,ly)}">${pct(v,ly)}</span> vs last year${c?' · '+c:''}</div>${fc||''}</div>`;
+const MO=String(D.updated||'').split(' ')[0],MF={Jan:'January',Feb:'February',Mar:'March',Apr:'April',Jun:'June',Jul:'July',Aug:'August',Sep:'September',Oct:'October',Nov:'November',Dec:'December'}[MO]||MO;
+const sh=P('Shipments'),rv=P('Shipment revenue'),dp=P('Depletions'),sm=P('TD Retail samples');
+$('cards').innerHTML=[
+ card('Total shipments, YTD',sh.ytd,sh.ly,f0,'all products incl. RTDs',fcst(sh.ytd,'shipments','y',f0,'2026 forecast close')),
+ card('Shipment revenue, YTD',rv.ytd,rv.ly,fd,'QuickBooks, gross',fcst(rv.ytd,'revenue','y',fd,'2026 forecast close')),
+ card('Total depletions, YTD',dp.ytd,dp.ly,f0,'all brands',fcst(dp.ytd,'depletions','y',f0,'2026 forecast close')),
+ card("J.F. Haden's shipments",sum(jf,'ship_ytd'),sum(jf,'ship_ly'),f0,D.jf_ship_note,fcst(sum(jf,'ship_ytd'),'shipments','y',f0,'2026 forecast close')),
+ card("J.F. Haden's depletions",sum(jf,'depl_ytd'),sum(jf,'depl_ly'),f0,D.jf_depl_note,fcst(sum(jf,'depl_ytd'),'brand_depletions','y',f0,'2026 forecast close')),
+ card(MO+' depletions to date',dp.mtd,dp.mtd_ly,f0,'all brands',fcst(dp.mtd,'depletions','m',f0,MF+' forecast close')),
+ card('Accounts buying, YTD',sum(D.states,'accts_ytd'),sum(D.states,'accts_ly'),f0,'',D.thru?'<div class="fc">No forecast: an account counts once however often it buys, so the count doesn\'t grow by selling day.</div>':''),
+ card('Samples pulled (TD Retail)',sm.ytd,sm.ly,f0,'not in shipments',fcst(sm.ytd,'samples','y',f0,'2026 forecast close'))].join('');
+$('risklist').innerHTML=D.risks.map(r=>`<li>${r}</li>`).join('');
+const ctl=[];
+$('stt').innerHTML='<tr><th>State</th><th>Ship YTD</th><th>Ship LY</th><th>Ship $ YTD</th><th>Ship $ LY</th><th>Depl MTD</th><th>MTD LY</th><th>Depl YTD</th><th>Depl LY</th><th>Change</th><th>Accts</th><th>Accts LY</th></tr>'+
+ D.states.slice().sort((a,b)=>N(b.ship_ytd)-N(a.ship_ytd)||N(b.depl_ytd)-N(a.depl_ytd)).map(r=>{const c=ctl.includes(r.code),d=x=>c?'<td class="ctl">—</td>':`<td>${f0(x)}</td>`;
+ return `<tr><td>${esc(r.state)}${c?' *':''}</td><td>${f0(r.ship_ytd)}</td><td>${f0(r.ship_ly)}</td><td>${fd(r.rev_ytd)}</td><td>${fd(r.rev_ly)}</td>${d(r.depl_mtd)}${d(r.depl_mtd_ly)}${d(r.depl_ytd)}${d(r.depl_ly)}<td class="${c?'ctl':cls(r.depl_ytd,r.depl_ly)}">${c||!(N(r.depl_ytd)||N(r.depl_ly))?'':pct(r.depl_ytd,r.depl_ly)}</td><td>${f0(r.accts_ytd)}</td><td>${f0(r.accts_ly)}</td></tr>`}).join('');
+$('brt').innerHTML='<tr><th>Brand</th><th>Ship YTD</th><th>Ship LY</th><th>Ship $ YTD</th><th>Ship $ LY</th><th>Depl MTD</th><th>MTD LY</th><th>Depl YTD</th><th>Depl LY</th><th>Change</th></tr>'+
+ D.brands.map(r=>`<tr><td>${esc(r.brand)}${r.line==='Commission brand'?' <span class="s">(commission)</span>':''}</td><td>${f0(r.ship_ytd)}</td><td>${f0(r.ship_ly)}</td><td>${fd(r.rev_ytd)}</td><td>${fd(r.rev_ly)}</td><td>${f0(r.depl_mtd)}</td><td>${f0(r.depl_mtd_ly)}</td><td>${f0(r.depl_ytd)}</td><td>${f0(r.depl_ly)}</td><td class="${cls(r.depl_ytd,r.depl_ly)}">${N(r.depl_ytd)||N(r.depl_ly)?pct(r.depl_ytd,r.depl_ly):''}</td></tr>`).join('');
+// rolling 12
+const R=D.r12||[],RM=D.r12_months||[],mk=RM.map((_,i)=>'m'+String(i+1).padStart(2,'0'));
+if(R.length){
+ const roll=k=>{const o={};R.forEach(r=>{const g=o[r[k]]||(o[r[k]]={name:r[k],r12:0,prior:0});mk.forEach(m=>g[m]=(g[m]||0)+N(r[m]));g.r12+=N(r.r12);g.prior+=N(r.prior);});return Object.values(o).sort((a,b)=>b.r12-a.r12)};
+ const tot=rows=>{const t={name:'Total',r12:0,prior:0};rows.forEach(r=>{mk.forEach(m=>t[m]=(t[m]||0)+N(r[m]));t.r12+=N(r.r12);t.prior+=N(r.prior)});return t};
+ const ST=roll('state'),T=tot(R);
+ $('r12sub').textContent=`Physical cases shipped, DISTILL x 5 (Jensen's Vodka from QuickBooks). Last 12 complete months, ${RM[0]} – ${RM[RM.length-1]}, vs the 12 months before. Excludes TD Retail samples and Casa Loco.`;
+ const up=ST.filter(s=>s.prior&&s.r12>s.prior).length,dn=ST.filter(s=>s.r12<s.prior).length;
+ $('r12lede').innerHTML=`<b>${f0(T.r12)}</b> cases over the last 12 months, <span class="${cls(T.r12,T.prior)}">${pct(T.r12,T.prior)}</span> vs the prior 12 (${f0(T.prior)}). ${up} states up, ${dn} down.`;
+ $('r12st').innerHTML='<option value="">All states (state totals)</option>'+ST.map(s=>`<option value="${esc(s.name)}">${esc(s.name)}</option>`).join('');
+ const row=(lab,r,c)=>`<tr${c?' class="tot"':''}><td class="l">${lab}</td>${mk.map(m=>`<td>${N(r[m])?f0(r[m]):'·'}</td>`).join('')}<td><b>${f0(r.r12)}</b></td><td>${f0(r.prior)}</td><td class="${cls(r.r12,r.prior)}">${N(r.r12)||N(r.prior)?pct(r.r12,r.prior):''}</td></tr>`;
+ function r12(){const s=$('r12st').value,hd=`<tr><th class="l">${s?'SKU':'State'}</th>${RM.map(m=>`<th>${m}</th>`).join('')}<th>12 mo</th><th>Prior 12</th><th>Change</th></tr>`;
+  if(!s){$('r12t').innerHTML=hd+ST.map(r=>row(`<a href="#r12" data-s="${esc(r.name)}">${esc(r.name)}</a>`,r)).join('')+row('Total, all states',T,1);
+   $('r12t').querySelectorAll('a[data-s]').forEach(a=>a.onclick=e=>{e.preventDefault();$('r12st').value=a.dataset.s;r12();});return;}
+  const rows=R.filter(r=>r.state===s).sort((a,b)=>N(b.r12)-N(a.r12));
+  $('r12t').innerHTML=hd+rows.map(r=>row(esc(r.sku),r)).join('')+row('Total, '+esc(s),tot(rows),1);}
+ $('r12st').onchange=r12;r12();
+}else{$('r12').style.display='none';}
+// national accounts
+const NA=D.national||[];
+if(NA.length){
+ const chains=[...new Set(NA.map(r=>r.chain))].sort();
+ const locKey=r=>r.state+'|'+r.location;
+ const agg=rows=>{const L={};rows.forEach(r=>{const k=locKey(r),g=L[k]||(L[k]={state:r.state,location:r.location,city:r.city,on_list:r.on_list,note:r.note,ytd:0,ly:0,sku:{}});g.ytd+=N(r.ytd);g.ly+=N(r.ly);if(r.sku){g.sku[r.sku]=(g.sku[r.sku]||0)+N(r.ytd)}});return Object.values(L)};
+ const sumry=ch=>{const L=agg(NA.filter(r=>r.chain===ch));return {ch,listed:L.filter(l=>l.on_list==='Yes').length,buy:L.filter(l=>l.ytd>0).length,buyly:L.filter(l=>l.ly>0).length,ytd:sum(L,'ytd'),ly:sum(L,'ly'),L}};
+ const S=chains.map(sumry);
+ $('natlsub').textContent='Depletions in physical cases by location, YTD vs same dates last year, from distributor account-level data (VIP). Locations come from the chain lists; chains without a list are matched by name. Control states (PA, VA, IA, MS) do not report store-level sales.';
+ $('natlch').innerHTML='<option value="">All accounts (summary)</option>'+chains.map(c=>`<option>${esc(c)}</option>`).join('');
+ const f1=v=>N(v)?(Math.round(N(v)*10)/10).toLocaleString('en-US'):'·';
+ // cases by month: accounts in the summary, locations once an account is picked
+ const NM=D.national_monthly||[],MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],nm=MN.indexOf(String(D.updated||'').slice(0,3))+1||12;
+ const MK=MN.slice(0,nm).map((_,i)=>'m'+String(i+1).padStart(2,'0'));
+ function natlm(ch){if(!NM.length){$('natlmw').style.display='none';return;}
+  const add=(g,r)=>{MK.forEach(m=>g[m]=(g[m]||0)+N(r[m]));return g};
+  const src=NM.filter(r=>!ch||r.chain===ch),s=ch&&S.find(x=>x.ch===ch);
+  const locs=x=>x.L.filter(l=>l.ytd>0).sort((a,b)=>b.ytd-a.ytd).map(l=>src.filter(r=>r.chain===x.ch&&locKey(r)===locKey(l)).reduce(add,{lab:(ch?'':'<span style="padding-left:16px"></span>')+esc(l.location)+` <span style="color:var(--muted);font-size:11.5px">${esc(l.city)}, ${esc(l.state)}</span>`,ytd:l.ytd}));
+  const rows=ch?locs(s)
+   :S.filter(x=>x.ytd>0).map(x=>src.filter(r=>r.chain===x.ch).reduce(add,{lab:`<a href="#natl" data-c="${esc(x.ch)}">${esc(x.ch)}</a>`,ytd:x.ytd,x}));
+  rows.sort((a,b)=>b.ytd-a.ytd);
+  
+  const tr=(r,c)=>`<tr${c?' class="tot"':''}><td class="l">${r.lab}</td>${MK.map(m=>`<td>${N(r[m])?f0(r[m]):'·'}</td>`).join('')}<td><b>${f0(r.ytd)}</b></td></tr>`;
+  const T=src.reduce(add,{lab:'Total'+(ch?', '+esc(ch):''),ytd:sum(rows,'ytd')});
+  $('natlmh').textContent=`Cases by month, ${String(D.updated||'').slice(-4)}${ch?': '+ch:''}`;
+  $('natlms').textContent=`Depletions in physical cases, all brands; ${MN[nm-1]} is month to date. Months can differ from YTD by a few cases because VIP rounds split cases.${!ch||ch==='Primanti Bros'?' Pennsylvania special orders count in YTD but have no monthly detail.':''}`;
+  $('natlmo').innerHTML=`<tr><th class="l">${ch?'Location':'Account / location'}</th>${MN.slice(0,nm).map(m=>`<th>${m}</th>`).join('')}<th>YTD</th></tr>`+rows.map(r=>r.x?tr(r,1)+locs(r.x).map(l=>tr(l)).join(''):tr(r)).join('')+tr(T,1);
+  $('natlmo').querySelectorAll('a[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();$('natlch').value=a.dataset.c;natl();});}
+ function natl(){const ch=$('natlch').value;natlm(ch);
+  if(!ch){const T={ytd:sum(S,'ytd'),ly:sum(S,'ly')};
+   $('natllede').innerHTML=`<b>${f0(T.ytd)}</b> cases YTD across ${chains.length} national accounts, <span class="${cls(T.ytd,T.ly)}">${pct(T.ytd,T.ly)}</span> vs last year. <b>${sum(S,'buy')}</b> locations buying.`;
+   $('natlst').innerHTML='<tr><th class="l">Account</th><th>Locations on list</th><th>Buying YTD</th><th>Buying LY</th><th>Cases YTD</th><th>Cases LY</th><th>Change</th></tr>'+S.slice().sort((a,b)=>b.ytd-a.ytd).map(s=>`<tr><td class="l"><a href="#natl" data-c="${esc(s.ch)}">${esc(s.ch)}</a></td><td>${s.listed||'name match'}</td><td>${s.buy}</td><td>${s.buyly}</td><td>${f0(s.ytd)}</td><td>${f0(s.ly)}</td><td class="${cls(s.ytd,s.ly)}">${pct(s.ytd,s.ly)}</td></tr>`).join('')+`<tr class="tot"><td class="l">Total</td><td>${sum(S,'listed')}</td><td>${sum(S,'buy')}</td><td>${sum(S,'buyly')}</td><td>${f0(T.ytd)}</td><td>${f0(T.ly)}</td><td class="${cls(T.ytd,T.ly)}">${pct(T.ytd,T.ly)}</td></tr>`;
+   $('natlst').querySelectorAll('a[data-c]').forEach(a=>a.onclick=e=>{e.preventDefault();$('natlch').value=a.dataset.c;natl();});
+   $('natlt').innerHTML='';return;}
+  const s=S.find(x=>x.ch===ch),L=s.L,skus=[...new Set(NA.filter(r=>r.chain===ch&&r.sku&&N(r.ytd)).map(r=>r.sku))];
+  const skuTot=k=>sum(L.map(l=>({v:l.sku[k]||0})),'v');skus.sort((a,b)=>skuTot(b)-skuTot(a));
+  let mand='';if(ch==='Hard Rock'){const both=L.filter(l=>l.on_list==='Yes'&&(l.sku['Mango']||0)>0&&(l.sku['Lychee']||0)>0).length;mand=` Mandate check (Mango + Lychee): <b>${both}</b> of ${s.listed} listed locations bought both this year.`;}
+  $('natllede').innerHTML=`<b>${f0(s.ytd)}</b> cases YTD, <span class="${cls(s.ytd,s.ly)}">${pct(s.ytd,s.ly)}</span> vs last year (${f0(s.ly)}). <b>${s.buy}</b> locations buying${s.listed?` of ${s.listed} on the list`:''}, vs ${s.buyly} last year.${mand}`;
+  const st={};L.forEach(l=>{const g=st[l.state]||(st[l.state]={state:l.state,listed:0,buy:0,ytd:0,ly:0});g.listed+=l.on_list==='Yes'?1:0;g.buy+=l.ytd>0?1:0;g.ytd+=l.ytd;g.ly+=l.ly});
+  const SR=Object.values(st).sort((a,b)=>b.ytd-a.ytd||b.listed-a.listed);
+  $('natlst').innerHTML='<tr><th class="l">State</th><th>Locations on list</th><th>Buying YTD</th><th>Cases YTD</th><th>Cases LY</th><th>Change</th></tr>'+SR.map(r=>`<tr><td class="l">${esc(r.state)}</td><td>${r.listed}</td><td>${r.buy}</td><td>${f0(r.ytd)}</td><td>${f0(r.ly)}</td><td class="${cls(r.ytd,r.ly)}">${N(r.ytd)||N(r.ly)?pct(r.ytd,r.ly):''}</td></tr>`).join('')+`<tr class="tot"><td class="l">Total, ${esc(ch)}</td><td>${s.listed}</td><td>${s.buy}</td><td>${f0(s.ytd)}</td><td>${f0(s.ly)}</td><td class="${cls(s.ytd,s.ly)}">${pct(s.ytd,s.ly)}</td></tr>`;
+  const hd=`<tr><th class="l">Location</th>${skus.map(k=>`<th>${esc(k)}</th>`).join('')}<th>YTD</th><th>LY</th><th class="l">Note</th></tr>`;
+  let body='';SR.forEach(g=>{const ls=L.filter(l=>l.state===g.state).sort((a,b)=>b.ytd-a.ytd||b.ly-a.ly||a.location.localeCompare(b.location));
+   body+=`<tr class="tot"><td class="l" colspan="${skus.length+4}">${esc(g.state)}: ${g.buy} buying${g.listed?' of '+g.listed:''}</td></tr>`+ls.map(l=>`<tr><td class="l">${esc(l.location)}<div class="s">${esc(l.city)}${l.on_list!=='Yes'?' · not on list, matched by name':''}</div></td>${skus.map(k=>`<td>${f1(l.sku[k])}</td>`).join('')}<td><b>${f1(l.ytd)}</b></td><td>${f1(l.ly)}</td><td class="l s">${esc(l.note)}</td></tr>`).join('');});
+  $('natlt').innerHTML=hd+body;}
+ $('natlch').onchange=natl;natl();
+}else{$('natl').style.display='none';}
+// inventory
+const now=D.inventory.filter(r=>r.status==='Order now');const byS={};now.forEach(r=>byS[r.state]=(byS[r.state]||0)+N(r.suggested_po));
+$('invlede').innerHTML=`<b>${now.length}</b> SKUs need a PO now (<b>${f0(sum(now,'suggested_po'))}</b> cases): ${Object.entries(byS).sort((a,b)=>b[1]-a[1]).map(([s,n])=>esc(s)+' '+f0(n)).join(' · ')}.`;
+const ist=[...new Set(D.inventory.map(r=>r.state))].sort();
+$('invst').innerHTML=ist.map(s=>{const n=now.filter(r=>r.state===s).length;return `<option value="${esc(s)}"${s==='Florida'?' selected':''}>${esc(s)}${n?' ('+n+' to order)':''}</option>`}).join('');
+const pill=s=>`<span class="pill ${s==='Order now'?'p-now':s==='Watch'?'p-watch':s==='OK'?'p-ok':'p-heavy'}">${esc(s)}</span>`;
+function inv(){const s=$('invst').value,rows=D.inventory.filter(r=>r.state===s);$('invsrc').textContent=rows[0]?'Source: '+rows[0].source:'';
+ $('invt').innerHTML='<tr><th>SKU</th><th>On hand</th><th>On order</th><th>Weekly pace</th><th>Days on hand</th><th>Needs PO?</th><th>Suggested PO</th></tr>'+rows.map(r=>`<tr><td>${esc(r.sku)}</td><td>${f0(r.on_hand)}</td><td>${N(r.on_order)?f0(r.on_order):'—'}</td><td>${N(r.weekly_pace).toFixed(1)}</td><td>${r.days_on_hand===''||r.days_on_hand==null?'—':f0(r.days_on_hand)}</td><td>${pill(r.status)}</td><td class="${N(r.suggested_po)?'bad':''}">${N(r.suggested_po)?f0(r.suggested_po):'—'}</td></tr>`).join('');}
+$('invst').onchange=inv;inv();
+// pending
+const ord=new Map();D.pending.forEach(r=>ord.set(r.order_no,N(r.order_total)));
+$('pendlede').innerHTML=`<b>${ord.size}</b> orders, <b>${f0(sum(D.pending,'cases'))}</b> cases, <b>${fd([...ord.values()].reduce((a,b)=>a+b,0))}</b> waiting to ship.`;
+$('pendt').innerHTML='<tr><th>Ordered</th><th class="l">Customer</th><th class="l">Product</th><th>Cases</th><th>Days waiting</th></tr>'+D.pending.slice().sort((a,b)=>N(b.days_waiting)-N(a.days_waiting)).map(r=>`<tr><td>${esc(r.order_date)}</td><td class="l">${esc(r.customer)} · ${esc(r.state)}</td><td class="l">${esc(r.product)}</td><td>${f0(r.cases)}</td><td class="${N(r.days_waiting)>21?'bad':''}">${f0(r.days_waiting)}</td></tr>`).join('');
+// state pickers
+function picker(sel,rows){const st=[...new Set(rows.map(r=>r.state))].sort();$(sel).innerHTML='<option value="">All states</option>'+st.map(s=>`<option value="${esc(s)}">${esc(s)} (${rows.filter(r=>r.state===s).length})</option>`).join('');}
+const acct=r=>`<td class="l">${esc(r.account)}<div class="s">${esc([r.city,r.state,r.premise].filter(Boolean).join(' · '))}</div></td>`;
+picker('newst',D.new_accounts);
+const nc={};D.new_accounts.forEach(r=>nc[r.state]=(nc[r.state]||0)+1);
+$('newlede').innerHTML=`<b>${D.new_accounts.length}</b> new accounts, <b>${f0(sum(D.new_accounts,'cases'))}</b> cases. `+Object.entries(nc).sort((a,b)=>b[1]-a[1]).map(([s,n])=>esc(s)+' '+n).join(' · ');
+function newt(){const s=$('newst').value,rows=D.new_accounts.filter(r=>!s||r.state===s).sort((a,b)=>N(b.cases)-N(a.cases));$('newshown').textContent=rows.length+' shown';
+ $('newt').innerHTML='<tr><th>Account</th><th class="l">Brands</th><th>Cases</th></tr>'+rows.map(r=>`<tr>${acct(r)}<td class="l">${esc(r.brands)}</td><td>${f0(r.cases)}</td></tr>`).join('');}
+$('newst').onchange=newt;newt();
+picker('lostst',D.lost);
+const vc=k=>D.lost.filter(r=>String(r.velocity).startsWith(k)).length;
+$('lostlede').innerHTML=`<b>${f0(D.lost.length)}</b> accounts. Based on their buying pace, <b>${vc('Concern')}</b> are overdue, <b>${vc('Watch')}</b> are running late, and <b>${vc('Likely')}</b> likely stocked up. <b>${vc('One-time')}</b> only ordered once. <b>${D.lost.filter(r=>/RNDC/.test(r.check)).length}</b> are former RNDC accounts to confirm at Reyes.`;
+function lost(){const s=$('lostst').value,v=$('lostv').value,rows=D.lost.filter(r=>(!s||r.state===s)&&(!v||String(r.velocity).startsWith(v))).sort((a,b)=>N(b.ytd)-N(a.ytd)||N(b.last_month_cases)-N(a.last_month_cases));$('lostshown').textContent=rows.length+' shown';
+ $('lostt').innerHTML='<tr><th>Account</th><th class="l">Brands</th><th>Cases YTD</th><th>Last month bought</th><th>Cases that month</th><th class="l">Concern?</th></tr>'+rows.map(r=>{const vv=String(r.velocity),c=vv.startsWith('Concern')?'bad':vv.startsWith('Likely')?'good':'';const ck=String(r.check||'').replace('Former RNDC: ask Reyes','Former RNDC, check Reyes').replace('Distributor slow to report: verify','Distributor slow to report');
+ return `<tr>${acct(r)}<td class="l">${esc(r.brands)}</td><td>${f0(r.ytd)}</td><td>${esc(r.last_month)}</td><td>${f0(r.last_month_cases)}</td><td class="l ${c}">${esc(vv)}${ck?`<div class="s">${esc(ck)}</div>`:''}</td></tr>`}).join('');}
+$('lostst').onchange=lost;$('lostv').onchange=lost;lost();
+// accounts by city
+const C=D.cities||[];
+if(C.length){picker('cityst',C);
+ const ca=sum(C,'accts_ytd'),cl=sum(C,'accts_ly'),cy=sum(C,'cases_ytd'),cp=sum(C,'cases_ly');
+ const top=C.slice().sort((a,b)=>N(b.cases_ytd)-N(a.cases_ytd)).slice(0,5).map(r=>esc(r.city)).join(', ');
+ $('citylede').innerHTML=`<b>${f0(ca)}</b> accounts buying across <b>${f0(C.filter(r=>N(r.accts_ytd)).length)}</b> cities (${f0(cl)} last year), <b>${f0(cy)}</b> cases, <span class="${cls(cy,cp)}">${pct(cy,cp)}</span>. Top cities: ${top}.`;
+ function cityt(){const s=$('cityst').value,rows=C.filter(r=>!s||r.state===s).sort((a,b)=>N(b.cases_ytd)-N(a.cases_ytd));$('cityshown').textContent=rows.length+' shown';
+  $('cityt').innerHTML='<tr><th class="l">City</th><th>Accounts YTD</th><th>Accounts LY</th><th>Cases YTD</th><th>Cases LY</th><th>Change</th><th>New</th><th>Lost</th></tr>'+rows.map(r=>`<tr><td class="l"><a href="#cityacc" data-city="${esc(r.city)}" data-st="${esc(r.state)}">${esc(r.city)}</a><div class="s">${esc(r.state)}</div></td><td>${f0(r.accts_ytd)}</td><td>${f0(r.accts_ly)}</td><td>${f0(r.cases_ytd)}</td><td>${f0(r.cases_ly)}</td><td class="${cls(r.cases_ytd,r.cases_ly)}">${N(r.cases_ly)?pct(r.cases_ytd,r.cases_ly):''}</td><td>${N(r.new)||''}</td><td class="${N(r.lost)?'bad':''}">${N(r.lost)||''}</td></tr>`).join('');}
+ $('cityst').onchange=cityt;cityt();
+ const CA=D.city_accounts||[],SK=[['lychee','Lychee'],['espresso','Espresso'],['key_lime_pie','Key Lime Pie'],['mango','Mango'],['orange','Orange'],['citrus','Citrus'],['td_vodka','TD Vodka'],['twin_p','Twin P'],['casa_loco','Casa Loco']];
+ const lbd=d=>{if(!/^\d{4}-\d\d-\d\d$/.test(d))return esc(d);const [y,m,dd]=d.split('-');return `${+m}/${+dd}/${y.slice(2)}`};
+ function cityacc(city,st){const rows=CA.filter(r=>r.city===city&&r.state===st).sort((a,b)=>N(b.ytd)-N(a.ytd));const used=SK.filter(([k])=>rows.some(r=>N(r[k])));
+  $('cityacc').style.display='';$('cityacch').textContent=`${city}, ${st}: ${rows.length} accounts`;
+  $('cityacct').innerHTML='<tr><th class="l">Account</th>'+used.map(([k,l])=>`<th>${l}</th>`).join('')+'<th>Total YTD</th><th>LY</th><th>Last buy</th></tr>'+rows.map(r=>`<tr><td class="l">${esc(r.account)}<div class="s">${esc([r.address,r.premise].filter(Boolean).join(' · '))}</div></td>${used.map(([k])=>`<td>${N(r[k])?f0(r[k]):'·'}</td>`).join('')}<td><b>${f0(r.ytd)}</b></td><td>${f0(r.ly)}</td><td>${r.last_buy?lbd(r.last_buy):'2025 only'}</td></tr>`).join('');}
+ $('cityt').addEventListener('click',e=>{const a=e.target.closest('a[data-city]');if(!a)return;e.preventDefault();cityacc(a.dataset.city,a.dataset.st);$('cityacc').scrollIntoView({behavior:'smooth'});});} else $('cities').style.display='none';
+// accounts by month
+const AM=D.acct_months||[];
+if(AM.length){const MK=['m01','m02','m03','m04','m05','m06','m07','m08','m09','m10','m11','m12'],ML=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const thru=(D.acct_months_thru||'').split('-'),dlab=thru.length===3?'Dec 1–'+(+thru[2]):'Dec';
+ const f1=v=>{v=N(v);return !v?'·':Math.abs(v)<10&&v%1?v.toFixed(1):f0(v)};
+ picker('amst',AM);
+ function amsum(rows){const buy=MK.map(k=>rows.filter(r=>N(r[k])>0).length),cs=MK.map(k=>sum(rows,k));
+  $('amsum').innerHTML='<tr><th class="l"></th>'+ML.map((m,i)=>`<th>${i===11?dlab:m}</th>`).join('')+'<th>YTD</th></tr>'+
+  `<tr><td class="l">Accounts buying</td>${buy.map(v=>`<td>${f0(v)}</td>`).join('')}<td><b>${f0(rows.filter(r=>N(r.ytd)>0).length)}</b></td></tr>`+
+  `<tr><td class="l">Cases</td>${cs.map(v=>`<td>${f0(v)}</td>`).join('')}<td><b>${f0(sum(rows,'ytd'))}</b></td></tr>`;
+  const best=buy.slice(0,11).reduce((b,v,i)=>v>buy[b]?i:b,0);
+  $('amlede').innerHTML=`<b>${f0(rows.filter(r=>N(r.ytd)>0).length)}</b> accounts bought <b>${f0(sum(rows,'ytd'))}</b> cases this year (${f0(sum(rows,'ly'))} same dates last year, <span class="${cls(sum(rows,'ytd'),sum(rows,'ly'))}">${pct(sum(rows,'ytd'),sum(rows,'ly'))}</span>). ${best===10?`November had the most accounts buying (${f0(buy[10])}).`:`The most accounts bought in ${ML[best]} (${f0(buy[best])}); November had ${f0(buy[10])}.`}`;}
+ function amt(){const s=$('amst').value,q=$('amq').value.trim().toLowerCase(),base=AM.filter(r=>!s||r.state===s);
+  const rows=base.filter(r=>!q||(r.account+' '+r.city).toLowerCase().includes(q)).sort((a,b)=>N(b.ytd)-N(a.ytd));
+  amsum(base);const lim=!s&&!q&&rows.length>200;const show=lim?rows.slice(0,200):rows;$('amshown').textContent=lim?`Top 200 of ${f0(rows.length)} shown; pick a state or search to see more`:rows.length+' shown';
+  $('amt').innerHTML='<tr><th class="l">Account</th>'+ML.map((m,i)=>`<th>${i===11?dlab:m}</th>`).join('')+'<th>YTD</th><th>LY</th><th>Change</th></tr>'+
+  show.map(r=>`<tr><td class="l">${esc(r.account)}<div class="s">${esc([r.city,r.state].filter(Boolean).join(' · '))}</div></td>${MK.map(k=>`<td>${f1(r[k])}</td>`).join('')}<td><b>${f1(r.ytd)}</b></td><td>${f1(r.ly)}</td><td class="${cls(r.ytd,r.ly)}">${N(r.ly)?pct(r.ytd,r.ly):'new'}</td></tr>`).join('');}
+ $('amst').onchange=amt;$('amq').oninput=amt;amt();} else $('acctmo').style.display='none';
+</script>
+</body>
+</html>
